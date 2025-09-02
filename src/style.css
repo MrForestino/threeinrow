@@ -1,96 +1,95 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+* {
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent; 
+  touch-action: manipulation; 
 }
 
 body {
-  margin: 0;
+  height: 100vh;
   display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: #353535;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+.score {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 48px;
+  color: #FFFFE0;
 }
 
-#app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+.wrap {
+  position: relative;
+  width: 90vmin;
+  height: 90vmin;
+  max-width: 500px;
+  max-height: 500px;
+  overflow: hidden;
+	border-radius: 20px;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.vanilla:hover {
-  filter: drop-shadow(0 0 2em #f7df1eaa);
-}
-
-.card {
-  padding: 2em;
+.wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url(./bg-wrap.jpg);
+  background-size: cover;
+  background-position: center;
+  filter: blur(2px);
+  -webkit-filter: blur(2px); /* для Safari на iOS */
+  z-index: -1;
 }
 
-.read-the-docs {
-  color: #888;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+.tile {
+  --size: 12.5%;
+  --row: 0;
+  --column: 0;
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  top: calc(var(--row) * var(--size));
+  left: calc(var(--column) * var(--size));
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  transition-property: top, left;
+  transition-duration: 140ms;
+  animation: show 50ms;
+
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 70%;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+@keyframes show {
+  0% { opacity: 0.5; }
 }
+
+.tile.selected {
+  border: 3px solid #FFFFE0;
+}
+
+.tile.hide {
+  opacity: 0;
+  animation: hide 200ms;
+}
+
+@keyframes hide {
+  0% { opacity: 1; }
+}
+
+/* плитки з картинками */
+.tile1 { background-image: url('./1.png'); }
+.tile2 { background-image: url('./2.png'); }
+.tile3 { background-image: url('./3.png'); }
+.tile4 { background-image: url('./4.png'); }
+.tile5 { background-image: url('./5.png'); }
+.tile6 { background-image: url('./6.png'); }
+.tile7 { background-image: url('./7.png'); }
